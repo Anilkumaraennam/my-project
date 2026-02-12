@@ -1,0 +1,22 @@
+---
+- name: Demo of Copy and Template
+  hosts: web
+  become: yes
+
+  vars:
+    app_name: MyApp
+    app_port: 8080
+    environment: production
+
+  tasks:
+
+    - name: Copy static file
+      copy:
+        src: static.txt
+        dest: /tmp/static.txt
+
+    - name: Create config file using template
+      template:
+        src: templates/app.conf.j2
+        dest: /tmp/app.conf
+

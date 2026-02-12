@@ -1,0 +1,20 @@
+---
+- name: Jinja2 Loop Example
+  hosts: local
+  become: yes
+
+  vars:
+    users:
+      - Anil
+      - kumari
+      - vijaya
+      - sreekhar
+      - murali
+
+  tasks:
+
+    - name: Generate users file using loop
+      template:
+        src: template2/users.j2
+        dest: /tmp/users.txt
+
